@@ -228,6 +228,7 @@ import LyubovnyyGoroskop30Noyabrya6Dekabrya2026 from "./pages/blog-auto/Lyubovny
 import GoroskopNa30Noyabrya2026 from "./pages/blog-auto/GoroskopNa30Noyabrya2026";
 import GoroskopKarery30Noyabrya6Dekabrya2026 from "./pages/blog-auto/GoroskopKarery30Noyabrya6Dekabrya2026";
 import YupiterVNatalnoyKarteGdeLegcheRasti from "./pages/blog-auto/YupiterVNatalnoyKarteGdeLegcheRasti";
+import Rodilis3122130ChislaNumerologiya from "./pages/blog-auto/Rodilis3122130ChislaNumerologiya";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -252,6 +253,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/rodilis-3-12-21-30-chisla-numerologiya" element={<Rodilis3122130ChislaNumerologiya />} />
           <Route path="/yupiter-v-natalnoy-karte-gde-legche-rasti" element={<YupiterVNatalnoyKarteGdeLegcheRasti />} />
           <Route path="/goroskop-karery-30-noyabrya-6-dekabrya-2026" element={<GoroskopKarery30Noyabrya6Dekabrya2026 />} />
           <Route path="/goroskop-na-30-noyabrya-2026" element={<GoroskopNa30Noyabrya2026 />} />
