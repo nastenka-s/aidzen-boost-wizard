@@ -226,6 +226,7 @@ import VeneraIMarsVSovmestimosti from "./pages/blog-auto/VeneraIMarsVSovmestimos
 import KvadratPifagoraKakRasschitatPsihomatricu from "./pages/blog-auto/KvadratPifagoraKakRasschitatPsihomatricu";
 import LyubovnyyGoroskop30Noyabrya6Dekabrya2026 from "./pages/blog-auto/LyubovnyyGoroskop30Noyabrya6Dekabrya2026";
 import GoroskopNa30Noyabrya2026 from "./pages/blog-auto/GoroskopNa30Noyabrya2026";
+import GoroskopKarery30Noyabrya6Dekabrya2026 from "./pages/blog-auto/GoroskopKarery30Noyabrya6Dekabrya2026";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -250,6 +251,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/goroskop-karery-30-noyabrya-6-dekabrya-2026" element={<GoroskopKarery30Noyabrya6Dekabrya2026 />} />
           <Route path="/goroskop-na-30-noyabrya-2026" element={<GoroskopNa30Noyabrya2026 />} />
           <Route path="/lyubovnyy-goroskop-30-noyabrya-6-dekabrya-2026" element={<LyubovnyyGoroskop30Noyabrya6Dekabrya2026 />} />
           <Route path="/kvadrat-pifagora-kak-rasschitat-psihomatricu" element={<KvadratPifagoraKakRasschitatPsihomatricu />} />
