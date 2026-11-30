@@ -1,3 +1,6 @@
+# Pinterest decisions, 30 November
+- [x] Set the shared database Moscow-day limit to six pins; seven editorial tests and the live transactional SQL schedule/cap regression pass. Preserve gradual processing, two pins per eligible article, no daily forecasts, automatic publication and no editor.
+
 # Week 30 Nov – 6 Dec horoscope and pin redesign
 - [x] Publish approved v3 horoscope unchanged with kie.ai cover, website page, catalog, sitemap and live Dzen RSS; two validated 1000×1500 infographics (12 signs and week calendar) generated, inspected and saved in pending jobs. Four pins already published today; new pins wait and publish at most one per article daily. Desktop/mobile page, links, full feed and all three image endpoints verified; 20 RSS/cover tests passed. Website deployment requested; Dzen/Pinterest import remains external.
 - [x] Deliver unpublished weekly horoscope draft for 30 November – 6 December 2026 from calculated Moscow-time events.

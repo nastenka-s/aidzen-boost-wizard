@@ -127,6 +127,13 @@
       "when": 1795697972754,
       "tag": "0017_pinterest_daily_limit_four",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796064747171,
+      "tag": "0018_pinterest_six_daily_limit",
+      "breakpoints": true
     }
   ]
 }
