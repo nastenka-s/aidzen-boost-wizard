@@ -231,6 +231,7 @@ import YupiterVNatalnoyKarteGdeLegcheRasti from "./pages/blog-auto/YupiterVNatal
 import Rodilis3122130ChislaNumerologiya from "./pages/blog-auto/Rodilis3122130ChislaNumerologiya";
 import BlagopriyatnyeDniDekabr2026 from "./pages/blog-auto/BlagopriyatnyeDniDekabr2026";
 import GoroskopNa1Dekabrya2026 from "./pages/blog-auto/GoroskopNa1Dekabrya2026";
+import GoroskopNaNedelyu30Noyabrya6Dekabrya2026 from "./pages/blog-auto/GoroskopNaNedelyu30Noyabrya6Dekabrya2026";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -247,6 +248,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/goroskop-na-nedelyu-23-29-noyabrya-2026" element={<GoroskopNaNedelyu2329Noyabrya2026 />} />
+          <Route path="/goroskop-na-nedelyu-30-noyabrya-6-dekabrya-2026" element={<GoroskopNaNedelyu30Noyabrya6Dekabrya2026 />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/den-11-11-2026-numerologiya" element={<Den11112026 />} />
           <Route path="/kak-vybrat-naryad-na-novyy-god-2027-po-astrologii" element={<NaryadNaNovyyGod2027 />} />
