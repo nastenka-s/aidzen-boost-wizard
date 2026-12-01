@@ -236,6 +236,7 @@ import KardinalnyeFiksirovannyeMutabelnyeZnaki from "./pages/blog-auto/Kardinaln
 import PlanetaUpravitelZnakaZodiaka from "./pages/blog-auto/PlanetaUpravitelZnakaZodiaka";
 import LichnyyDenVNumerologiiRaschet from "./pages/blog-auto/LichnyyDenVNumerologiiRaschet";
 import ZnakiZodiakaLyubovDekabr2026 from "./pages/blog-auto/ZnakiZodiakaLyubovDekabr2026";
+import GoroskopNa2Dekabrya2026 from "./pages/blog-auto/GoroskopNa2Dekabrya2026";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -261,6 +262,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/goroskop-na-2-dekabrya-2026" element={<GoroskopNa2Dekabrya2026 />} />
           <Route path="/znaki-zodiaka-lyubov-dekabr-2026" element={<ZnakiZodiakaLyubovDekabr2026 />} />
           <Route path="/lichnyy-den-v-numerologii-raschet" element={<LichnyyDenVNumerologiiRaschet />} />
           <Route path="/planeta-upravitel-znaka-zodiaka" element={<PlanetaUpravitelZnakaZodiaka />} />
