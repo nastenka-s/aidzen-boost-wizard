@@ -3,6 +3,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { KINDS, lessons, skyBrief, validateArticle, horoscopeArticle, dateLabel, type Kind } from "./editorial.ts";
 import { coverPrompt } from "./cover-policy.mjs";
 import { generateKieCover, ProviderError } from "./cover-provider.mjs";
+import { pascalCase } from "./component-name.mjs";
 import { PLAN, PLAN_CTA, EPHEMERIS, rangeEvents, dueItem, validatePlanArticle, dailyTargetOk, slotAt, plainText, charLimit, charMin, type PlanItem } from "./plan.ts";
 
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY") ?? "";
@@ -117,14 +118,6 @@ async function generateCoverImage(title: string, kind: Kind, targetDate?: string
   // Returns base64 PNG (no data: prefix)
   const prompt = coverPrompt(title, kind, targetDate, coverText);
   return generateKieCover(prompt, KIE_AI_API_KEY);
-}
-
-function pascalCase(slug: string): string {
-  return slug
-    .split(/[-_]/)
-    .map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
-    .join("")
-    .replace(/[^A-Za-z0-9]/g, "");
 }
 
 function ruDate(d = new Date()): string {

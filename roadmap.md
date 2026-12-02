@@ -1,3 +1,6 @@
+# Build recovery, 2 December
+- [x] Fix the numeric article import and guard future generated component names; three regression tests pass, preview build reports OK, affected article renders without runtime errors, and generator protection is deployed.
+
 # Pinterest decisions, 30 November
 - [x] Set the shared database Moscow-day limit to six pins; seven editorial tests and the live transactional SQL schedule/cap regression pass. Preserve gradual processing, two pins per eligible article, no daily forecasts, automatic publication and no editor.
 
