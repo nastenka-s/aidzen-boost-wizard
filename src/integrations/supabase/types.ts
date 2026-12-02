@@ -25,6 +25,7 @@ export type Database = {
           status: string
           topic_id: string | null
         }
+        ComputedFields: never
         Insert: {
           commit_sha?: string | null
           content_kind: string
@@ -67,6 +68,7 @@ export type Database = {
           title: string | null
           topic_id: string | null
         }
+        ComputedFields: never
         Insert: {
           commit_sha?: string | null
           commit_url?: string | null
@@ -109,6 +111,7 @@ export type Database = {
           scheduler_secret: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           lease_token?: string | null
@@ -143,6 +146,7 @@ export type Database = {
           topic_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           error_message?: string | null
@@ -190,6 +194,7 @@ export type Database = {
           target_date: string | null
           topic: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           content_kind?: string | null
@@ -239,6 +244,7 @@ export type Database = {
           publication_day: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           article_url: string
           content_kind?: string
@@ -273,6 +279,7 @@ export type Database = {
           status: string
           variant: number
         }
+        ComputedFields: never
         Insert: {
           article_url: string
           attempts?: number
@@ -317,6 +324,7 @@ export type Database = {
           function_url: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           function_url: string
           id?: string
@@ -335,6 +343,7 @@ export type Database = {
           paused_reason: string | null
           resume_after: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           lease_token?: string | null
@@ -369,6 +378,7 @@ export type Database = {
           title: string
           topic: string | null
         }
+        ComputedFields: never
         Insert: {
           article_url?: string | null
           article_variant?: number | null
@@ -425,6 +435,7 @@ export type Database = {
           username: string | null
           views: number
         }
+        ComputedFields: never
         Insert: {
           collected_at?: string
           engagement_rate?: number | null
@@ -476,6 +487,7 @@ export type Database = {
           template: string | null
           weight: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -507,6 +519,7 @@ export type Database = {
           language: string
           segment: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
@@ -553,6 +566,7 @@ export type Database = {
           topic: string | null
           views: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           engagement_rate?: number | null
@@ -639,6 +653,7 @@ export type Database = {
           updated_at: string
           weight: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           avg_engagement?: number | null
@@ -681,9 +696,15 @@ export type Database = {
         Args: { p_item: string; p_publish_at: string }
         Returns: Json
       }
-      claim_pinterest_article: { Args: never; Returns: Json }
+      claim_pinterest_article: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       claim_pinterest_generation: { Args: { p_slot: number }; Returns: Json }
-      dispatch_pinterest_articles: { Args: never; Returns: undefined }
+      dispatch_pinterest_articles: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_pinterest_article: {
         Args: {
           p_day: string
@@ -748,7 +769,10 @@ export type Database = {
         Args: { p_kind: string; p_title: string }
         Returns: boolean
       }
-      pinterest_daily_limit: { Args: never; Returns: number }
+      pinterest_daily_limit: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
