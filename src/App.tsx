@@ -240,6 +240,7 @@ import GoroskopNa2Dekabrya2026 from "./pages/blog-auto/GoroskopNa2Dekabrya2026";
 import StelliumVNatalnoyKarte from "./pages/blog-auto/StelliumVNatalnoyKarte";
 import SeredinaNebaMcVNatalnoyKarte from "./pages/blog-auto/SeredinaNebaMcVNatalnoyKarte";
 import KarmicheskieChisla13141619 from "./pages/blog-auto/KarmicheskieChisla13141619";
+import LunnyyKalendar814Dekabrya2026 from "./pages/blog-auto/LunnyyKalendar814Dekabrya2026";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -265,6 +266,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/lunnyy-kalendar-8-14-dekabrya-2026" element={<LunnyyKalendar814Dekabrya2026 />} />
           <Route path="/karmicheskie-chisla-13-14-16-19" element={<KarmicheskieChisla13141619 />} />
           <Route path="/seredina-neba-mc-v-natalnoy-karte" element={<SeredinaNebaMcVNatalnoyKarte />} />
           <Route path="/stellium-v-natalnoy-karte" element={<StelliumVNatalnoyKarte />} />
