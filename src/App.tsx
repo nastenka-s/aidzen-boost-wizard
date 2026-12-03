@@ -246,6 +246,7 @@ import Article5DomI7DomRomanIliSeryeznyeOtnosheniya from "./pages/blog-auto/5Dom
 import LunaVZnakahKakVyVosstanavlivaetes from "./pages/blog-auto/LunaVZnakahKakVyVosstanavlivaetes";
 import SovmestimostPoChisluZhiznennogoPuti from "./pages/blog-auto/SovmestimostPoChisluZhiznennogoPuti";
 import GoroskopNaVyhodnye56Dekabrya2026 from "./pages/blog-auto/GoroskopNaVyhodnye56Dekabrya2026";
+import GoroskopNa4Dekabrya2026 from "./pages/blog-auto/GoroskopNa4Dekabrya2026";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -271,6 +272,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/goroskop-na-4-dekabrya-2026" element={<GoroskopNa4Dekabrya2026 />} />
           <Route path="/goroskop-na-vyhodnye-5-6-dekabrya-2026" element={<GoroskopNaVyhodnye56Dekabrya2026 />} />
           <Route path="/sovmestimost-po-chislu-zhiznennogo-puti" element={<SovmestimostPoChisluZhiznennogoPuti />} />
           <Route path="/luna-v-znakah-kak-vy-vosstanavlivaetes" element={<LunaVZnakahKakVyVosstanavlivaetes />} />
