@@ -1,3 +1,7 @@
+# Content plan 6–12 December
+- [x] Add 35 nonduplicate topics on 6–12 December in the previous five-a-day format: today 12:00/13:30/15:00/16:30/18:00, then 07:00/09:00/12:00/15:00/18:00 Moscow. Preserve the old 100 records, calculated forecasts and existing two-pin/six-daily policy with no daily horoscope pins.
+- [x] Pass 37 plan/editorial/Pinterest tests and catalog nonduplication checks; deploy generate-blog-post and verify an authorized live HTTP 200 no_due_plan_items before noon. Deliver the readable weekly plan; first publication and external imports are future events, not verified results.
+
 # Build recovery, 2 December
 - [x] Fix the numeric article import and guard future generated component names; three regression tests pass, preview build reports OK, affected article renders without runtime errors, and generator protection is deployed.
 

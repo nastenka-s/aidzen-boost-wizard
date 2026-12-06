@@ -5,7 +5,7 @@ const FILL='слово '.repeat(1000);
 const ok=(over:any={})=>({title:'x',intro:['Короткий лид.'],sections:[{h2:'Раз',paragraphs:[FILL]},{h2:'Два',paragraphs:['Текст.']},{h2:'Три',paragraphs:['Текст.']},{h2:'Четыре',paragraphs:['Текст.']}],conclusion:'Персональную карту можно рассчитать в Нейродзене.',...over});
 const item=(id:string)=>PLAN.find(p=>p.id===id)!;
 Deno.test('Plan has 28 articles, four per Moscow day from 12 to 18 November at 07:00, 11:30, 16:00, 20:00',()=>{
- assertEquals(PLAN.length,100);
+ assertEquals(PLAN.filter(p=>Number(p.id.slice(1))<=100).length,100);
  for(let d=12;d<=18;d++)assertEquals(PLAN.filter(p=>p.at.startsWith(`2026-11-${d}`)).map(p=>p.at.slice(11,16)),['07:00','11:30','16:00','20:00']);
 });
 Deno.test('Daily horoscope titles target the next calendar day',()=>{for(const p of PLAN.filter(p=>p.mode==='daily'))assert(dailyTargetOk(p,new Date(p.at)));assert(!dailyTargetOk(item('p01'),new Date('2026-11-13T05:00:00+03:00')));});
@@ -72,4 +72,42 @@ Deno.test('A denied guarantee is allowed as a disclaimer; a promised outcome is 
  validatePlanArticle(ok({intro:['Соляр не гарантирует событий и не означает неизбежного исхода. Никто не может гарантировать результат.']}),item('p04'),{});
  assertThrows(()=>validatePlanArticle(ok({intro:['Соляр гарантирует успех.']}),item('p04'),{}),Error,'Guaranteed');
  assertThrows(()=>validatePlanArticle(ok({intro:['Это неизбежно приведёт к переменам.']}),item('p04'),{}),Error,'Guaranteed');
+});
+Deno.test('Plan 6–12 December has 35 items, five per Moscow day in the previous regular slots',()=>{
+ const added=PLAN.filter(p=>Number(p.id.slice(1))>=101);
+ assertEquals(added.length,35);
+ for(let d=6;d<=12;d++){
+  const day=added.filter(p=>p.at.startsWith(`2026-12-${String(d).padStart(2,'0')}`));
+  assertEquals(day.length,5);
+  assertEquals(day.map(p=>p.at.slice(11,16)),d===6?['12:00','13:30','15:00','16:30','18:00']:['07:00','09:00','12:00','15:00','18:00']);
+ }
+ assertEquals(new Set(PLAN.map(p=>p.id)).size,PLAN.length);
+ assertEquals(new Set(PLAN.map(p=>p.slug)).size,PLAN.length);
+});
+Deno.test('December daily forecasts target 7–13 December and remain excluded from pins',()=>{
+ for(let d=6;d<=12;d++){
+  const daily=PLAN.filter(p=>p.at.startsWith(`2026-12-${String(d).padStart(2,'0')}`)&&p.mode==='daily');
+  assertEquals(daily.length,1);
+  assertEquals(daily[0].target,`2026-12-${String(d+1).padStart(2,'0')}`);
+  assertEquals(daily[0].pinKind,'tomorrow_horoscope');
+ }
+});
+Deno.test('Today begins with tomorrow forecast at noon, then weekly forecast, without claiming future days',()=>{
+ assertEquals(dueItem(new Date('2026-12-06T11:22:00+03:00'),new Set()),undefined);
+ assertEquals(dueItem(new Date('2026-12-06T12:00:00+03:00'),new Set())?.id,'p101');
+ assertEquals(dueItem(new Date('2026-12-06T13:30:00+03:00'),new Set(['p101']))?.id,'p102');
+ assertEquals(dueItem(new Date('2026-12-06T23:59:00+03:00'),new Set(['p101','p102','p103','p104','p105'])),undefined);
+ assertEquals(dueItem(new Date('2026-12-07T07:00:00+03:00'),new Set())?.id,'p106');
+});
+Deno.test('New evergreen items have substantive factual briefs and forecasts have calculated ranges',()=>{
+ for(const p of PLAN.filter(p=>Number(p.id.slice(1))>=101)){
+  if(p.mode==='evergreen')assert((p.facts?.length??0)>=5);
+  if(p.mode==='events'){
+   assert(p.range);
+   assert(p.signs12);
+   const b=rangeEvents(p.range[0],p.range[1]);
+   assert(b.events.length>0);
+   for(const e of b.events)assert(e.date>=p.range[0]&&e.date<=p.range[1]);
+  }
+ }
 });
