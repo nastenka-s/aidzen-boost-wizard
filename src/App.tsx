@@ -253,6 +253,7 @@ import Rodilis4132231ChislaNumerologiya from "./pages/blog-auto/Rodilis4132231Ch
 import GoroskopNa7Dekabrya2026 from "./pages/blog-auto/GoroskopNa7Dekabrya2026";
 import GoroskopNaNedelyu713Dekabrya2026 from "./pages/blog-auto/GoroskopNaNedelyu713Dekabrya2026";
 import SaturnVNatalnoyKarteStrogostKSebe from "./pages/blog-auto/SaturnVNatalnoyKarteStrogostKSebe";
+import LunaVeneraZabotaILyubov from "./pages/blog-auto/LunaVeneraZabotaILyubov";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -278,6 +279,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/luna-venera-zabota-i-lyubov" element={<LunaVeneraZabotaILyubov />} />
           <Route path="/saturn-v-natalnoy-karte-strogost-k-sebe" element={<SaturnVNatalnoyKarteStrogostKSebe />} />
           <Route path="/goroskop-na-nedelyu-7-13-dekabrya-2026" element={<GoroskopNaNedelyu713Dekabrya2026 />} />
           <Route path="/goroskop-na-7-dekabrya-2026" element={<GoroskopNa7Dekabrya2026 />} />
