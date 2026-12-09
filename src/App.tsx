@@ -269,6 +269,7 @@ import GoroskopKarery913Dekabrya2026 from "./pages/blog-auto/GoroskopKarery913De
 import GoroskopNa10Dekabrya2026 from "./pages/blog-auto/GoroskopNa10Dekabrya2026";
 import OppoziciyaVNatalnoyKarteDvaZhelaniya from "./pages/blog-auto/OppoziciyaVNatalnoyKarteDvaZhelaniya";
 import ObshchiyByudzhetPary2I8Doma from "./pages/blog-auto/ObshchiyByudzhetPary2I8Doma";
+import Rodilis81726ChislaNumerologiya from "./pages/blog-auto/Rodilis81726ChislaNumerologiya";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -294,6 +295,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/rodilis-8-17-26-chisla-numerologiya" element={<Rodilis81726ChislaNumerologiya />} />
           <Route path="/obshchiy-byudzhet-pary-2-i-8-doma" element={<ObshchiyByudzhetPary2I8Doma />} />
           <Route path="/oppoziciya-v-natalnoy-karte-dva-zhelaniya" element={<OppoziciyaVNatalnoyKarteDvaZhelaniya />} />
           <Route path="/goroskop-na-10-dekabrya-2026" element={<GoroskopNa10Dekabrya2026 />} />
