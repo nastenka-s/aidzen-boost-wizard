@@ -38,6 +38,19 @@ export default function LiveArticle() {
     });
     n.replaceWith(frag);
   }
+  // Only generator-marked new articles use the introduction layout.
+  const serviceIntroduction = document.body.firstElementChild?.tagName === 'H2' && document.body.firstElementChild.textContent === 'Вступление';
+  const serviceCard = (
+        <Card className="p-6 my-8 bg-primary/5 border-primary/20">
+          <p className="font-semibold mb-3">Нейродзен: три бесплатных расчёта</p>
+          <p className="mb-4">Нейродзен — ИИ-астролог и нумеролог, который строит натальную карту, Матрицу судьбы и личные прогнозы по вашей дате, времени и месту рождения. Первые три расчёта бесплатны.</p>
+          <p className="font-medium mb-3">Запустите три бесплатных анализа</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild><a href="https://t.me/matricasudbyaibot" target="_blank" rel="noopener noreferrer">В Telegram боте</a></Button>
+            <Button asChild variant="outline"><a href="https://chat.aidzen.ru/login" target="_blank" rel="noopener noreferrer">На сайте</a></Button>
+          </div>
+        </Card>
+  );
   const date = new Date(article.publishedAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' });
   return <div className="min-h-screen bg-background">
     <Helmet>
@@ -57,16 +70,9 @@ export default function LiveArticle() {
         <h1 className="text-3xl md:text-5xl font-bold mt-6 mb-4 break-words">{article.title}</h1>
         <p className="text-muted-foreground mb-8">{date}</p>
         <a href="https://chat.aidzen.ru/login" className="block mb-8"><img src={article.cover} alt={article.title} width="1024" height="1024" fetchPriority="high" className="w-full h-auto rounded-lg" /></a>
+        {serviceIntroduction && serviceCard}
         <div className="prose prose-lg max-w-none break-words [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:mt-12 [&_h2]:mb-6 [&_p]:mb-4 [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-primary" dangerouslySetInnerHTML={{ __html: document.body.innerHTML }} />
-        <Card className="p-6 my-8 bg-primary/5 border-primary/20">
-          <p className="font-semibold mb-3">Нейродзен: три бесплатных расчёта</p>
-          <p className="mb-4">Нейродзен — ИИ-астролог и нумеролог, который строит натальную карту, Матрицу судьбы и личные прогнозы по вашей дате, времени и месту рождения. Первые три расчёта бесплатны.</p>
-          <p className="font-medium mb-3">Запустите три бесплатных анализа</p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild><a href="https://t.me/matricasudbyaibot" target="_blank" rel="noopener noreferrer">В Telegram боте</a></Button>
-            <Button asChild variant="outline"><a href="https://chat.aidzen.ru/login" target="_blank" rel="noopener noreferrer">На сайте</a></Button>
-          </div>
-        </Card>
+        {!serviceIntroduction && serviceCard}
       </article>
     </main><Footer />
   </div>;

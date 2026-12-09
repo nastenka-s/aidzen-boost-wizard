@@ -1,3 +1,6 @@
+# New article introduction, 9 December
+- [x] Move the service section and closing prose to the introduction for newly generated articles in both publication paths; preserve published articles and RSS-only footer. Nine renderer/policy tests and 30 plan/editorial tests pass; browser fixtures verify new/legacy order, links and mobile layout. Generator deployed; first real publication with this format is not yet verified.
+
 # Content plan 6–12 December
 - [x] Add 35 nonduplicate topics on 6–12 December in the previous five-a-day format: today 12:00/13:30/15:00/16:30/18:00, then 07:00/09:00/12:00/15:00/18:00 Moscow. Preserve the old 100 records, calculated forecasts and existing two-pin/six-daily policy with no daily horoscope pins.
 - [x] Pass 37 plan/editorial/Pinterest tests and catalog nonduplication checks; deploy generate-blog-post and verify an authorized live HTTP 200 no_due_plan_items before noon. Deliver the readable weekly plan; first publication and external imports are future events, not verified results.

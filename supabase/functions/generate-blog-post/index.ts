@@ -4,6 +4,7 @@ import { KINDS, lessons, skyBrief, validateArticle, horoscopeArticle, dateLabel,
 import { coverPrompt } from "./cover-policy.mjs";
 import { generateKieCover, ProviderError } from "./cover-provider.mjs";
 import { pascalCase } from "./component-name.mjs";
+import { withServiceIntroduction } from "./service-introduction.mjs";
 import { PLAN, PLAN_CTA, EPHEMERIS, rangeEvents, dueItem, validatePlanArticle, dailyTargetOk, slotAt, plainText, charLimit, charMin, type PlanItem } from "./plan.ts";
 
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY") ?? "";
@@ -38,6 +39,7 @@ interface ArticleSection {
 }
 
 interface GeneratedArticle {
+  serviceIntroduction?: boolean;
   category?: string;
   title: string;
   metaTitle: string;
@@ -75,8 +77,9 @@ function buildDzenHtml(a: GeneratedArticle, coverUrl: string): string {
   if (coverUrl) {
     parts.push(`<img src="${coverUrl}" alt="${escHtml(a.title)}" />`);
   }
+  if (a.serviceIntroduction) parts.push('<h2>Вступление</h2>');
   for (const p of a.intro ?? []) {
-    parts.push(`<p>${escHtml(p)}</p>`);
+    parts.push(`<p>${linkCta(escHtml(p))}</p>`);
   }
   for (const s of a.sections ?? []) {
     parts.push(`<h2>${escHtml(s.h2)}</h2>`);
@@ -323,8 +326,22 @@ function buildTsxPage(a: GeneratedArticle, relatedTitles: Map<string, string>, c
     return body;
   }).join("");
 
+  const serviceJsx = `              <Card className="p-6 my-8 bg-primary/5 border-primary/20">
+                <p className="font-semibold mb-3">Нейродзен: три бесплатных расчёта</p>
+                <p className="mb-4">Нейродзен — ИИ-астролог и нумеролог, который строит натальную карту, Матрицу судьбы и личные прогнозы по вашей дате, времени и месту рождения. Первые три расчёта бесплатны.</p>
+                <p className="font-medium mb-3">Запустите три бесплатных анализа</p>
+                <div className="flex flex-wrap gap-3">
+                  <a href="https://t.me/matricasudbyaibot" target="_blank" rel="noopener noreferrer">
+                    <Button>В Telegram боте</Button>
+                  </a>
+                  <a href="https://chat.aidzen.ru/login" target="_blank" rel="noopener noreferrer">
+                    <Button variant="outline">На сайте</Button>
+                  </a>
+                </div>
+              </Card>`;
+
   const introJsx = (a.intro ?? []).map((p, i) =>
-    `\n              <p className="${i === 0 ? "text-lg leading-relaxed mb-6" : "mb-6 leading-relaxed"}">${escJsx(p)}</p>\n`
+    `\n              <p className="${i === 0 ? "text-lg leading-relaxed mb-6" : "mb-6 leading-relaxed"}">${linkCtaJsx(escJsx(p))}</p>\n`
   ).join("");
 
   const faqJsx = a.faq.map((q, i) => `
@@ -403,28 +420,16 @@ const Page = () => {
             <a href="https://chat.aidzen.ru/login" className="block mb-8">
               <img src="${escAttr(coverUrl)}" alt="${escAttr(a.title)}" width="1536" height="1024" fetchPriority="high" className="w-full h-auto rounded-lg" />
             </a>
-            <div className="prose prose-lg max-w-none">${introJsx}${sectionsJsx}
+            <div className="prose prose-lg max-w-none">${a.serviceIntroduction ? '<h2 className="text-3xl font-bold mt-12 mb-6">Вступление</h2>'+serviceJsx : ""}${introJsx}${sectionsJsx}
 
               <h2 className="text-3xl font-bold mt-12 mb-6">Частые вопросы</h2>
               <Accordion type="single" collapsible className="mb-8">${faqJsx}
               </Accordion>
 
-              <h2 className="text-3xl font-bold mt-12 mb-6">Заключение</h2>
-              <p className="mb-6 leading-relaxed">${linkCtaJsx(escJsx(a.conclusion))}</p>
+              ${a.conclusion ? `<h2 className="text-3xl font-bold mt-12 mb-6">Заключение</h2>
+              <p className="mb-6 leading-relaxed">${linkCtaJsx(escJsx(a.conclusion))}</p>` : ""}
 
-              <Card className="p-6 my-8 bg-primary/5 border-primary/20">
-                <p className="font-semibold mb-3">Нейродзен: три бесплатных расчёта</p>
-                <p className="mb-4">Нейродзен — ИИ-астролог и нумеролог, который строит натальную карту, Матрицу судьбы и личные прогнозы по вашей дате, времени и месту рождения. Первые три расчёта бесплатны.</p>
-                <p className="font-medium mb-3">Запустите три бесплатных анализа</p>
-                <div className="flex flex-wrap gap-3">
-                  <a href="https://t.me/matricasudbyaibot" target="_blank" rel="noopener noreferrer">
-                    <Button>В Telegram боте</Button>
-                  </a>
-                  <a href="https://chat.aidzen.ru/login" target="_blank" rel="noopener noreferrer">
-                    <Button variant="outline">На сайте</Button>
-                  </a>
-                </div>
-              </Card>
+${a.serviceIntroduction ? "" : serviceJsx}
 
               <h2 className="text-3xl font-bold mt-12 mb-6">Читайте также</h2>
               <div className="grid gap-3 mb-8">${relatedJsx}
@@ -624,10 +629,15 @@ async function runPlan(supabase:any,check:(r:any)=>any,respond:(d:unknown,s?:num
    let article:any;
    if(p.mode==='daily'){article=horoscopeArticle(brief as any,existing.map(x=>x.slug));article.title=p.title;article.metaTitle=p.title.slice(0,70);article.slug=p.slug;article.keywords=`${p.keyword}, ${p.related}`;article.category=p.rubric;}
    else article=await planArticle(p,brief);
-   article.conclusion=`${article.conclusion} Рассчитать личный прогноз: ${PLAN_CTA}`.trim();
+   article=withServiceIntroduction(article,PLAN_CTA);
    const coverB64=await generateCoverImage(p.title,p.mode==='daily'?'tomorrow_horoscope':'astrology_education',p.target,p.coverText);
    const coverUrl=`${SUPABASE_URL}/functions/v1/blog-cover-img?p=${p.slug}.png`;
    payload={article,coverB64,coverUrl,dzenHtml:buildDzenHtml(article,coverUrl)};
+   check(await supabase.from('blog_plan_items').update({payload}).eq('id',p.id));
+  }
+  if(!existing.some(x=>x.slug===payload.article.slug)&&!payload.article.serviceIntroduction){
+   payload.article=withServiceIntroduction(payload.article,PLAN_CTA);
+   payload.dzenHtml=buildDzenHtml(payload.article,payload.coverUrl);
    check(await supabase.from('blog_plan_items').update({payload}).eq('id',p.id));
   }
   const {article,coverB64,coverUrl,dzenHtml}=payload;
@@ -704,11 +714,16 @@ Deno.serve(async (req) => {
   let payload=claim.slot.payload;
   if(!payload){
    if(existing.some(p=>p.slug===topic.slug_hint))throw new Error('Existing article without recoverable payload');
-   const article=kind==='tomorrow_horoscope' ? horoscopeArticle(topic.editorial_brief,existing.map(p=>p.slug)) : await generateArticle(topic,existing);article.slug=topic.slug_hint;article.category=topic.category;
+   const article=withServiceIntroduction(kind==='tomorrow_horoscope' ? horoscopeArticle(topic.editorial_brief,existing.map(p=>p.slug)) : await generateArticle(topic,existing),PLAN_CTA);article.slug=topic.slug_hint;article.category=topic.category;
    if(!/^[a-z][a-z0-9-]*$/.test(article.slug))throw new Error('Unsafe slug');
    const coverB64=await generateCoverImage(article.title,kind,topic.editorial_brief?.target);
    const coverUrl=`${SUPABASE_URL}/functions/v1/blog-cover-img?p=${article.slug}.png`;
    payload={article,coverB64,coverUrl,dzenHtml:buildDzenHtml(article,coverUrl)};
+   check(await supabase.from('blog_daily_slots').update({payload}).eq('publication_day',day).eq('content_kind',kind));
+  }
+  if(!existing.some(x=>x.slug===payload.article.slug)&&!payload.article.serviceIntroduction){
+   payload.article=withServiceIntroduction(payload.article,PLAN_CTA);
+   payload.dzenHtml=buildDzenHtml(payload.article,payload.coverUrl);
    check(await supabase.from('blog_daily_slots').update({payload}).eq('publication_day',day).eq('content_kind',kind));
   }
   const {article,coverB64,coverUrl,dzenHtml}=payload;

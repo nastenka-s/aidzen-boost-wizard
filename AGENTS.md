@@ -29,3 +29,5 @@
 - Retrograde and eclipse wording passes the plan gate when the item's approved facts name it, since those facts are the verified brief; dates are still checked against calculations.
 - The guarantee gate ignores explicitly negated wording, because a denied guarantee is the disclaimer the editorial rules ask for.
 - A blocked plan item is released again through retryAt (a new slot) plus a reset of its row, never by editing its original slot, so plan-shape tests and item identity stay intact.
+
+- Apply the versioned service-introduction policy only to unpublished generator payloads, and let static/live readers place the service card first for that marker; preserve published prose and legacy layout.
