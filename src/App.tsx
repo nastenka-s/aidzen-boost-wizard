@@ -277,6 +277,7 @@ import LunaSaturnKakPrositPodderzhki from "./pages/blog-auto/LunaSaturnKakProsit
 import Rodilis91827ChislaNumerologiya from "./pages/blog-auto/Rodilis91827ChislaNumerologiya";
 import LyubovnyyGoroskop1213Dekabrya2026 from "./pages/blog-auto/LyubovnyyGoroskop1213Dekabrya2026";
 import GoroskopNa12Dekabrya2026 from "./pages/blog-auto/GoroskopNa12Dekabrya2026";
+import PlanetaVRaznyhDomahPlacidusCelnoznakovaya from "./pages/blog-auto/PlanetaVRaznyhDomahPlacidusCelnoznakovaya";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -302,6 +303,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/planeta-v-raznyh-domah-placidus-celnoznakovaya" element={<PlanetaVRaznyhDomahPlacidusCelnoznakovaya />} />
           <Route path="/goroskop-na-12-dekabrya-2026" element={<GoroskopNa12Dekabrya2026 />} />
           <Route path="/lyubovnyy-goroskop-12-13-dekabrya-2026" element={<LyubovnyyGoroskop1213Dekabrya2026 />} />
           <Route path="/rodilis-9-18-27-chisla-numerologiya" element={<Rodilis91827ChislaNumerologiya />} />
