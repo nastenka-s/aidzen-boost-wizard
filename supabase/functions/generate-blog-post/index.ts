@@ -624,16 +624,22 @@ async function runPlan(supabase:any,check:(r:any)=>any,respond:(d:unknown,s?:num
   const topic=rowsT[0]??check(await supabase.from('blog_topics').insert({topic:p.title,keywords:`${p.keyword}, ${p.related}`,slug_hint:p.slug,category:p.rubric,content_kind:p.pinKind,editorial_brief:{plan:p,brief},target_date:p.target??null}).select().single());
   topicId=topic.id;
   let payload=claim.item.payload;
-  if(!payload){
-   if(existing.some(x=>x.slug===p.slug))throw new Error('Existing article without recoverable payload');
-   let article:any;
-   if(p.mode==='daily'){article=horoscopeArticle(brief as any,existing.map(x=>x.slug));article.title=p.title;article.metaTitle=p.title.slice(0,70);article.slug=p.slug;article.keywords=`${p.keyword}, ${p.related}`;article.category=p.rubric;}
-   else article=await planArticle(p,brief);
-   article=withServiceIntroduction(article,PLAN_CTA);
+  // The checked text is saved before the cover is requested, so a run cut off by a slow cover resumes at the cover instead of rewriting the article.
+  if(!payload?.coverB64){
+   if(!payload&&existing.some(x=>x.slug===p.slug))throw new Error('Existing article without recoverable payload');
+   let article:any=payload?.article;
+   if(!article){
+    if(p.mode==='daily'){article=horoscopeArticle(brief as any,existing.map(x=>x.slug));article.title=p.title;article.metaTitle=p.title.slice(0,70);article.slug=p.slug;article.keywords=`${p.keyword}, ${p.related}`;article.category=p.rubric;}
+    else article=await planArticle(p,brief);
+    article=withServiceIntroduction(article,PLAN_CTA);
+    check(await supabase.from('blog_plan_items').update({payload:{article}}).eq('id',p.id));
+    console.log('plan:',p.id,'text saved',Date.now()-now.getTime(),'ms');
+   }
    const coverB64=await generateCoverImage(p.title,p.mode==='daily'?'tomorrow_horoscope':'astrology_education',p.target,p.coverText);
    const coverUrl=`${SUPABASE_URL}/functions/v1/blog-cover-img?p=${p.slug}.png`;
    payload={article,coverB64,coverUrl,dzenHtml:buildDzenHtml(article,coverUrl)};
    check(await supabase.from('blog_plan_items').update({payload}).eq('id',p.id));
+   console.log('plan:',p.id,'cover saved',Date.now()-now.getTime(),'ms');
   }
   if(!existing.some(x=>x.slug===payload.article.slug)&&!payload.article.serviceIntroduction){
    payload.article=withServiceIntroduction(payload.article,PLAN_CTA);

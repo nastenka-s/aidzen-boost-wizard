@@ -31,3 +31,4 @@
 - A blocked plan item is released again through retryAt (a new slot) plus a reset of its row, never by editing its original slot, so plan-shape tests and item identity stay intact.
 
 - Apply the versioned service-introduction policy only to unpublished generator payloads, and let static/live readers place the service card first for that marker; preserve published prose and legacy layout.
+- Save the checked plan article text before requesting its cover, so a run cut off by the request time limit resumes at the cover instead of regenerating and re-checking the article.
