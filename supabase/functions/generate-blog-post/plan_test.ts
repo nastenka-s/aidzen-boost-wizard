@@ -74,7 +74,7 @@ Deno.test('A denied guarantee is allowed as a disclaimer; a promised outcome is 
  assertThrows(()=>validatePlanArticle(ok({intro:['Это неизбежно приведёт к переменам.']}),item('p04'),{}),Error,'Guaranteed');
 });
 Deno.test('Plan 6–12 December has 35 items, five per Moscow day in the previous regular slots',()=>{
- const added=PLAN.filter(p=>Number(p.id.slice(1))>=101);
+ const added=PLAN.filter(p=>Number(p.id.slice(1))>=101&&Number(p.id.slice(1))<=135);
  assertEquals(added.length,35);
  for(let d=6;d<=12;d++){
   const day=added.filter(p=>p.at.startsWith(`2026-12-${String(d).padStart(2,'0')}`));
@@ -110,4 +110,40 @@ Deno.test('New evergreen items have substantive factual briefs and forecasts hav
    for(const e of b.events)assert(e.date>=p.range[0]&&e.date<=p.range[1]);
   }
  }
+});
+Deno.test('Plan 14–20 December has 35 items, five per Moscow day in the regular slots, with unused slugs',()=>{
+ const added=PLAN.filter(p=>Number(p.id.slice(1))>=136&&Number(p.id.slice(1))<=170);
+ assertEquals(added.length,35);
+ for(let d=14;d<=20;d++){
+  const day=added.filter(p=>p.at.startsWith(`2026-12-${d}`));
+  assertEquals(day.map(p=>p.at.slice(11,16)),['07:00','09:00','12:00','15:00','18:00']);
+  const daily=day.filter(p=>p.mode==='daily');
+  assertEquals(daily.map(p=>[p.target,p.pinKind]),[[`2026-12-${d+1}`,'tomorrow_horoscope']]);
+  assertEquals(day.filter(p=>p.mode==='events').length,1);
+  assertEquals(day.filter(p=>p.rubric==='Нумерология').length,1);
+ }
+ assertEquals(new Set(PLAN.map(p=>p.id)).size,PLAN.length);
+ assertEquals(new Set(PLAN.map(p=>p.slug)).size,PLAN.length);
+});
+Deno.test('On 14 December the passed morning slots are released in order and later days are not claimed',()=>{
+ assertEquals(dueItem(new Date('2026-12-14T09:30:00+03:00'),new Set())?.id,'p136');
+ assertEquals(dueItem(new Date('2026-12-14T09:30:00+03:00'),new Set(['p136']))?.id,'p137');
+ assertEquals(dueItem(new Date('2026-12-14T09:30:00+03:00'),new Set(['p136','p137'])),undefined);
+ assertEquals(dueItem(new Date('2026-12-14T09:30:00+03:00'),new Set(['p136','p137']),true)?.id,'p138');
+ assertEquals(dueItem(new Date('2026-12-14T23:00:00+03:00'),new Set(['p136','p137','p138','p139','p140']),true),undefined);
+ assertEquals(dueItem(new Date('2026-12-15T07:00:00+03:00'),new Set())?.id,'p141');
+});
+Deno.test('Personal-year examples for 2027 in the plan add up to the year they illustrate',()=>{
+ const reduce=(n:number):number=>n>9?reduce(String(n).split('').reduce((s,c)=>s+Number(c),0)):n;
+ for(const p of PLAN.filter(p=>/^Личный год \d/.test(p.title)&&Number(p.id.slice(1))>=136)){
+  const m=p.facts!.join(' ').match(/рождение (\d\d)\.(\d\d), сумма [\d+]+=(\d+)/)!;
+  const sum=[...m[1],...m[2],...'2027'].reduce((s,c)=>s+Number(c),0);
+  assertEquals(sum,Number(m[3]));
+  assertEquals(reduce(sum),Number(p.title.match(/Личный год (\d)/)![1]));
+ }
+});
+Deno.test('The solstice article is dated by the calculated Sun ingress into Capricorn (Moscow time)',()=>{
+ const p=item('p166');
+ const e=rangeEvents(p.range![0],p.range![1]).events.find((e:any)=>e.type==='ingress'&&/Солнце переходит в знак Козерог/.test(e.text));
+ assertEquals(e?.date,'2026-12-21');
 });
