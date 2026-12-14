@@ -286,6 +286,7 @@ import NedostayushchayaStihiyaVNatalnoyKarte from "./pages/blog-auto/Nedostayush
 import MerkuriyLunaVSovmestimostiGovoritOChuvstvah from "./pages/blog-auto/MerkuriyLunaVSovmestimostiGovoritOChuvstvah";
 import LichnyyGod9ZavershenieCikla from "./pages/blog-auto/LichnyyGod9ZavershenieCikla";
 import DenezhnyyGoroskop1420Dekabrya2026 from "./pages/blog-auto/DenezhnyyGoroskop1420Dekabrya2026";
+import GoroskopNa15Dekabrya2026 from "./pages/blog-auto/GoroskopNa15Dekabrya2026";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -311,6 +312,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/goroskop-na-15-dekabrya-2026" element={<GoroskopNa15Dekabrya2026 />} />
           <Route path="/denezhnyy-goroskop-14-20-dekabrya-2026" element={<DenezhnyyGoroskop1420Dekabrya2026 />} />
           <Route path="/lichnyy-god-9-zavershenie-cikla" element={<LichnyyGod9ZavershenieCikla />} />
           <Route path="/merkuriy-luna-v-sovmestimosti-govorit-o-chuvstvah" element={<MerkuriyLunaVSovmestimostiGovoritOChuvstvah />} />
