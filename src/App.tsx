@@ -297,6 +297,7 @@ import SolnceILunaVSovmestimosti from "./pages/blog-auto/SolnceILunaVSovmestimos
 import LichnyyGod2TerpenieISotrudnichestvo from "./pages/blog-auto/LichnyyGod2TerpenieISotrudnichestvo";
 import GoroskopKarery1620Dekabrya2026 from "./pages/blog-auto/GoroskopKarery1620Dekabrya2026";
 import GoroskopNa17Dekabrya2026 from "./pages/blog-auto/GoroskopNa17Dekabrya2026";
+import LunnyeUzlyVNatalnoyKarte from "./pages/blog-auto/LunnyeUzlyVNatalnoyKarte";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -322,6 +323,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/lunnye-uzly-v-natalnoy-karte" element={<LunnyeUzlyVNatalnoyKarte />} />
           <Route path="/goroskop-na-17-dekabrya-2026" element={<GoroskopNa17Dekabrya2026 />} />
           <Route path="/goroskop-karery-16-20-dekabrya-2026" element={<GoroskopKarery1620Dekabrya2026 />} />
           <Route path="/lichnyy-god-2-terpenie-i-sotrudnichestvo" element={<LichnyyGod2TerpenieISotrudnichestvo />} />
