@@ -32,3 +32,4 @@
 
 - Apply the versioned service-introduction policy only to unpublished generator payloads, and let static/live readers place the service card first for that marker; preserve published prose and legacy layout.
 - Save the checked plan article text before requesting its cover, so a run cut off by the request time limit resumes at the cover instead of regenerating and re-checking the article.
+- Give every literal route its own title, description and canonical in a build-output HTML file through the tested, non-blocking postbuild head prerender, because robots that do not run scripts otherwise see every page as the home page.

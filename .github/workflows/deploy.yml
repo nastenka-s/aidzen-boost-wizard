@@ -32,6 +32,18 @@ jobs:
             npm install
             NODE_OPTIONS="--max-old-space-size=1024" npm run build
 
+            # Serve each page's own prepared HTML (dist/<page>.html) before the shared fallback.
+            # Only an exact known rule is changed; the old file is restored if nginx rejects it.
+            (
+              CONF=$(grep -RlE 'root[[:space:]]+/var/www/aidzen-site' /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | head -1)
+              [ -n "$CONF" ] || exit 0
+              CONF=$(readlink -f "$CONF")
+              grep -qE 'try_files[[:space:]]+\$uri[[:space:]]+\$uri/[[:space:]]+/index\.html[[:space:]]*;' "$CONF" || exit 0
+              cp "$CONF" /tmp/aidzen-nginx.bak
+              sed -i -E 's#try_files[[:space:]]+\$uri[[:space:]]+\$uri/[[:space:]]+/index\.html[[:space:]]*;#try_files $uri $uri.html $uri/ /index.html;#' "$CONF"
+              nginx -t || cp /tmp/aidzen-nginx.bak "$CONF"
+            ) || echo "nginx page rule left unchanged"
+
             nginx -t
             systemctl reload nginx
 

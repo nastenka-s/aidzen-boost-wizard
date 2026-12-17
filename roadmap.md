@@ -114,3 +114,8 @@
 - [x] Replace daily horoscope boilerplate with varied, concrete, grounded conversational prose; nine editorial and five feed/cover tests pass, generator deployed for future forecasts only.
 - [x] Verify blog-to-article navigation, loaded cover, twelve signs, personal CTA and mobile overflow in preview; no browser errors.
 - [ ] Confirm custom-domain rollout — publication is requested, but external domain deployment completion is not yet verified.
+
+# Search visibility
+- [x] Per-page titles, descriptions and canonical addresses in the built HTML; tests pass, 290+ pages generated.
+- [ ] Confirm on aidzen.ru after the server deploy that an article address returns its own title — waits on the deploy that follows this change.
+- [ ] Connect Google Search Console and Yandex Webmaster and submit the sitemap — waits on the owner.
