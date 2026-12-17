@@ -302,6 +302,7 @@ import Article4DomVNatalnoyKarteDomIPartner from "./pages/blog-auto/Article4DomV
 import LichnyyGod3ObshchenieITvorchestvo from "./pages/blog-auto/LichnyyGod3ObshchenieITvorchestvo";
 import GoroskopNaVyhodnye1920Dekabrya2026 from "./pages/blog-auto/GoroskopNaVyhodnye1920Dekabrya2026";
 import GoroskopNa18Dekabrya2026 from "./pages/blog-auto/GoroskopNa18Dekabrya2026";
+import RetrogradnyePlanetyVNatalnoyKarte from "./pages/blog-auto/RetrogradnyePlanetyVNatalnoyKarte";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -327,6 +328,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/retrogradnye-planety-v-natalnoy-karte" element={<RetrogradnyePlanetyVNatalnoyKarte />} />
           <Route path="/goroskop-na-18-dekabrya-2026" element={<GoroskopNa18Dekabrya2026 />} />
           <Route path="/goroskop-na-vyhodnye-19-20-dekabrya-2026" element={<GoroskopNaVyhodnye1920Dekabrya2026 />} />
           <Route path="/lichnyy-god-3-obshchenie-i-tvorchestvo" element={<LichnyyGod3ObshchenieITvorchestvo />} />
