@@ -307,6 +307,7 @@ import KompozitnayaKartaISinastriyaRaznica from "./pages/blog-auto/KompozitnayaK
 import LyubovnyyGoroskop1920Dekabrya2026 from "./pages/blog-auto/LyubovnyyGoroskop1920Dekabrya2026";
 import GoroskopNa19Dekabrya2026 from "./pages/blog-auto/GoroskopNa19Dekabrya2026";
 import PlutonVSinastriiPrityazhenieIKontrol from "./pages/blog-auto/PlutonVSinastriiPrityazhenieIKontrol";
+import LichnyyGod5Peremeny from "./pages/blog-auto/LichnyyGod5Peremeny";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -332,6 +333,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/lichnyy-god-5-peremeny" element={<LichnyyGod5Peremeny />} />
           <Route path="/pluton-v-sinastrii-prityazhenie-i-kontrol" element={<PlutonVSinastriiPrityazhenieIKontrol />} />
           <Route path="/goroskop-na-19-dekabrya-2026" element={<GoroskopNa19Dekabrya2026 />} />
           <Route path="/lyubovnyy-goroskop-19-20-dekabrya-2026" element={<LyubovnyyGoroskop1920Dekabrya2026 />} />
