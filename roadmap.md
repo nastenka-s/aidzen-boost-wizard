@@ -119,3 +119,9 @@
 - [x] Per-page titles, descriptions and canonical addresses in the built HTML; tests pass, 290+ pages generated.
 - [ ] Confirm on aidzen.ru after the server deploy that an article address returns its own title — waits on the deploy that follows this change.
 - [ ] Connect Google Search Console and Yandex Webmaster and submit the sitemap — waits on the owner.
+
+# SEO audit fixes (19 December)
+- [x] Readable header/main/footer and one H1 in every page file; share image 1200x630 and logo file; AI sections in robots.txt and ai.txt; tests pass.
+- [x] Server rules for 404 answers, www and trailing-slash redirects and safety headers, verified on a local nginx copy with rollback.
+- [ ] Confirm the server rules on aidzen.ru after the deploy that follows this change.
+- [ ] Remove the second www address record (185.158.133.1) at the DNS provider — waits on the owner.

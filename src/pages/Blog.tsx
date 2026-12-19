@@ -56,6 +56,7 @@ const Blog = () => {
         </script>
       </Helmet>
       <Header />
+      <main>
 
       {/* Hero Section */}
       <section className="py-16 lg:py-24">
@@ -102,6 +103,7 @@ const Blog = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

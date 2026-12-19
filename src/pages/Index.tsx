@@ -124,6 +124,7 @@ const Index = () => {
           </div>
         </div>
       </header>
+      <main>
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
@@ -786,6 +787,7 @@ const Index = () => {
       </section>
 
       {/* Footer */}
+      </main>
       <footer className="border-t border-border/40 py-12">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8 mb-8">

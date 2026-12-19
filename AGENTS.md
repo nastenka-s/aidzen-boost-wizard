@@ -33,3 +33,5 @@
 - Apply the versioned service-introduction policy only to unpublished generator payloads, and let static/live readers place the service card first for that marker; preserve published prose and legacy layout.
 - Save the checked plan article text before requesting its cover, so a run cut off by the request time limit resumes at the cover instead of regenerating and re-checking the article.
 - Give every literal route its own title, description and canonical in a build-output HTML file through the tested, non-blocking postbuild head prerender, because robots that do not run scripts otherwise see every page as the home page.
+- The same postbuild step writes a readable header/main/footer body into every page file and a 404 page only when every fixed route has a file; routes must stay parseable by it, because the server answers 404 for anything without a file once that page exists.
+- Own-server rules (security headers, www and trailing-slash redirects, 404 answers) live in deploy/nginx-seo.conf and are installed by the deploy workflow with an nginx test and rollback, so server behaviour is versioned and a bad rule cannot take the site down.

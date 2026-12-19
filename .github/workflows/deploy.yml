@@ -32,17 +32,36 @@ jobs:
             npm install
             NODE_OPTIONS="--max-old-space-size=1024" npm run build
 
-            # Serve each page's own prepared HTML (dist/<page>.html) before the shared fallback.
-            # Only an exact known rule is changed; the old file is restored if nginx rejects it.
+            # Server rules live in the repository (deploy/nginx-seo.conf): safety headers, one address
+            # without www, no trailing slash, real 404 answers. Pages are served from their own prepared
+            # HTML (dist/<page>.html). Unknown addresses answer 404 only when the build prepared every
+            # page (dist/404.html exists); otherwise the shared fallback stays. If nginx rejects the
+            # result, the previous files are restored and the site keeps its old rules.
             (
               CONF=$(grep -RlE 'root[[:space:]]+/var/www/aidzen-site' /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | head -1)
               [ -n "$CONF" ] || exit 0
               CONF=$(readlink -f "$CONF")
-              grep -qE 'try_files[[:space:]]+\$uri[[:space:]]+\$uri/[[:space:]]+/index\.html[[:space:]]*;' "$CONF" || exit 0
+              SNIP=/etc/nginx/snippets/aidzen-seo.conf
+              mkdir -p /etc/nginx/snippets
               cp "$CONF" /tmp/aidzen-nginx.bak
-              sed -i -E 's#try_files[[:space:]]+\$uri[[:space:]]+\$uri/[[:space:]]+/index\.html[[:space:]]*;#try_files $uri $uri.html $uri/ /index.html;#' "$CONF"
-              nginx -t || cp /tmp/aidzen-nginx.bak "$CONF"
-            ) || echo "nginx page rule left unchanged"
+              rm -f /tmp/aidzen-seo.bak
+              if [ -f "$SNIP" ]; then cp "$SNIP" /tmp/aidzen-seo.bak; fi
+              if [ -f dist/404.html ]; then
+                RULE='try_files $uri $uri.html $uri/ =404;'
+              else
+                RULE='try_files $uri $uri.html $uri/ /index.html;'
+              fi
+              sed -i -E 's#try_files[[:space:]]+\$uri([[:space:]]+\$uri\.html)?[[:space:]]+\$uri/[[:space:]]+(/index\.html|=404)[[:space:]]*;#'"$RULE"'#' "$CONF"
+              cp deploy/nginx-seo.conf "$SNIP"
+              if ! grep -q 'snippets/aidzen-seo.conf' "$CONF"; then
+                sed -i -E '/root[[:space:]]+\/var\/www\/aidzen-site[^;]*;/a\    include /etc/nginx/snippets/aidzen-seo.conf;' "$CONF"
+              fi
+              if ! nginx -t; then
+                echo "nginx rejected the new server rules; restoring the previous ones"
+                cp /tmp/aidzen-nginx.bak "$CONF"
+                if [ -f /tmp/aidzen-seo.bak ]; then cp /tmp/aidzen-seo.bak "$SNIP"; else rm -f "$SNIP"; fi
+              fi
+            ) || echo "nginx server rules left unchanged"
 
             nginx -t
             systemctl reload nginx

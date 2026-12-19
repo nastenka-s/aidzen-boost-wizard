@@ -1,0 +1,5 @@
+# ai.txt — how AI systems may use the content of https://aidzen.ru
+# Public articles may be read, quoted with a link to the source page and used in AI search answers.
+User-Agent: *
+Allow: /
+Disallow: /api/

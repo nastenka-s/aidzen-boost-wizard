@@ -19,7 +19,7 @@ const NotFound = () => {
         <meta name="description" content="Запрашиваемая страница не найдена. Вернитесь на главную страницу НейроДзен." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <div className="text-center space-y-6 p-8">
+      <main className="text-center space-y-6 p-8">
         <h1 className="text-8xl font-bold text-primary">404</h1>
         <h2 className="text-2xl font-semibold text-foreground">Страница не найдена</h2>
         <p className="text-muted-foreground max-w-md mx-auto">
@@ -31,7 +31,7 @@ const NotFound = () => {
             Вернуться на главную
           </Link>
         </Button>
-      </div>
+      </main>
     </div>
   );
 };
