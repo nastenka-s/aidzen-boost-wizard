@@ -312,6 +312,7 @@ import GoroskopNaNedelyu2127Dekabrya2026 from "./pages/blog-auto/GoroskopNaNedel
 import GoroskopNa20Dekabrya2026 from "./pages/blog-auto/GoroskopNa20Dekabrya2026";
 import UranNeptunPlutonPlanetyPokoleniy from "./pages/blog-auto/UranNeptunPlutonPlanetyPokoleniy";
 import NovyyGodSPartneromZnakiLuny from "./pages/blog-auto/NovyyGodSPartneromZnakiLuny";
+import MasterChisla112233 from "./pages/blog-auto/MasterChisla112233";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -337,6 +338,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/master-chisla-11-22-33" element={<MasterChisla112233 />} />
           <Route path="/novyy-god-s-partnerom-znaki-luny" element={<NovyyGodSPartneromZnakiLuny />} />
           <Route path="/uran-neptun-pluton-planety-pokoleniy" element={<UranNeptunPlutonPlanetyPokoleniy />} />
           <Route path="/goroskop-na-20-dekabrya-2026" element={<GoroskopNa20Dekabrya2026 />} />
