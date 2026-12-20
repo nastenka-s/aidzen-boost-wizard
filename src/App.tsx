@@ -316,6 +316,7 @@ import MasterChisla112233 from "./pages/blog-auto/MasterChisla112233";
 import ZimneeSolncestoyanie21Dekabrya2026 from "./pages/blog-auto/ZimneeSolncestoyanie21Dekabrya2026";
 import GoroskopNa21Dekabrya2026 from "./pages/blog-auto/GoroskopNa21Dekabrya2026";
 import KvadratVNatalnoyKarteNapryazhenieIDeystvie from "./pages/blog-auto/KvadratVNatalnoyKarteNapryazhenieIDeystvie";
+import Article11DomDruzhbaIOtnosheniya from "./pages/blog-auto/Article11DomDruzhbaIOtnosheniya";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -341,6 +342,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/11-dom-druzhba-i-otnosheniya" element={<Article11DomDruzhbaIOtnosheniya />} />
           <Route path="/kvadrat-v-natalnoy-karte-napryazhenie-i-deystvie" element={<KvadratVNatalnoyKarteNapryazhenieIDeystvie />} />
           <Route path="/goroskop-na-21-dekabrya-2026" element={<GoroskopNa21Dekabrya2026 />} />
           <Route path="/zimnee-solncestoyanie-21-dekabrya-2026" element={<ZimneeSolncestoyanie21Dekabrya2026 />} />
