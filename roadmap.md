@@ -128,5 +128,5 @@
 
 # Individual 2027 and January zodiac series (21 December)
 - [x] Schedule 24 separate articles for 21–24 December, three signs and both periods each day; keep all previous plan records and compute January sky data.
-- [ ] Run schedule/calculation regression tests and deploy the plan.
-- [ ] Generate today's six Aries, Taurus and Gemini articles; verify saved publication, article content, covers and RSS.
+- [x] Pass 37 plan/editorial and 12 renderer/cover tests; deploy the plan and verify authenticated publication.
+- [x] Publish today's six Aries, Taurus and Gemini articles; verify browser pages, loaded covers, service introduction, long content and all six complete entries in the live Dzen function feed. Custom-domain Dzen RSS still returns a November snapshot; its refresh remains unverified.
