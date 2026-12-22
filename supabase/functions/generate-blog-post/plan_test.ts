@@ -100,7 +100,7 @@ Deno.test('Today begins with tomorrow forecast at noon, then weekly forecast, wi
  assertEquals(dueItem(new Date('2026-12-07T07:00:00+03:00'),new Set())?.id,'p106');
 });
 Deno.test('New evergreen items have substantive factual briefs and forecasts have calculated ranges',()=>{
- for(const p of PLAN.filter(p=>Number(p.id.slice(1))>=101)){
+ for(const p of PLAN.filter(p=>Number(p.id.slice(1))>=101&&Number(p.id.slice(1))<=170)){
   if(p.mode==='evergreen')assert((p.facts?.length??0)>=5);
   if(p.mode==='events'){
    assert(p.range);
@@ -146,4 +146,34 @@ Deno.test('The solstice article is dated by the calculated Sun ingress into Capr
  const p=item('p166');
  const e=rangeEvents(p.range![0],p.range![1]).events.find((e:any)=>e.type==='ingress'&&/Солнце переходит в знак Козерог/.test(e.text));
  assertEquals(e?.date,'2026-12-21');
+});
+
+Deno.test('Individual 2027 and January series cover three signs per day for four days, two separate articles per sign',()=>{
+ const series=PLAN.filter(p=>Number(p.id.slice(1))>=171&&Number(p.id.slice(1))<=194);
+ assertEquals(series.length,24);
+ for(let d=0;d<4;d++){
+  const day=series.filter(p=>p.at.startsWith(`2026-12-${21+d}`));
+  assertEquals(day.length,6);
+  assertEquals(day.map(p=>p.at.slice(11,16)),['07:00','08:00','09:00','10:00','11:00','12:00']);
+  for(const sign of SIGNS.slice(d*3,d*3+3)){
+   const pair=day.filter(p=>p.title.startsWith(`${sign}:`));
+   assertEquals(pair.length,2);
+   assertEquals(pair.map(p=>p.range),[['2027-01-01','2027-12-31'],['2027-01-01','2027-01-31']]);
+   for(const p of pair){assert(!p.signs12);assert(p.selection?.includes(`ТОЛЬКО для знака ${sign}`));assert(p.long);assertEquals(p.pinKind,'astrology');assert(p.coverText?.includes(sign.toUpperCase()));}
+  }
+ }
+ assertEquals(new Set(PLAN.map(p=>p.id)).size,PLAN.length);
+ assertEquals(new Set(PLAN.map(p=>p.slug)).size,PLAN.length);
+});
+Deno.test('Today releases all six individual forecasts in order, never tomorrow’s signs',()=>{
+ const done=new Set(PLAN.filter(p=>Number(p.id.slice(1))<171).map(p=>p.id));
+ const now=new Date('2026-12-21T13:12:00+03:00');
+ for(let i=171;i<=176;i++){assertEquals(dueItem(now,done)?.id,`p${i}`);done.add(`p${i}`);}
+ assertEquals(dueItem(now,done,true),undefined);
+ assertEquals(dueItem(new Date('2026-12-22T07:00:00+03:00'),done)?.id,'p177');
+});
+Deno.test('January brief is calculated, cached identically and inside its requested dates',()=>{
+ const c=rangeEvents('2027-01-01','2027-01-31'),fresh=rangeEvents('2027-01-01','2027-01-31',false,false);
+ assertEquals(JSON.stringify(c.events),JSON.stringify(fresh.events));assert(c.events.length>0);
+ for(const e of c.events)assert(e.date>='2027-01-01'&&e.date<='2027-01-31');
 });

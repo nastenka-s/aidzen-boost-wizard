@@ -125,3 +125,8 @@
 - [x] Server rules for 404 answers, www and trailing-slash redirects and safety headers, verified on a local nginx copy with rollback.
 - [ ] Confirm the server rules on aidzen.ru after the deploy that follows this change.
 - [ ] Remove the second www address record (185.158.133.1) at the DNS provider — waits on the owner.
+
+# Individual 2027 and January zodiac series (21 December)
+- [x] Schedule 24 separate articles for 21–24 December, three signs and both periods each day; keep all previous plan records and compute January sky data.
+- [x] Pass 37 plan/editorial and 12 renderer/cover tests; deploy the plan and verify authenticated publication.
+- [x] Publish today's six Aries, Taurus and Gemini articles; verify browser pages, loaded covers, service introduction, long content and all six complete entries in the live Dzen function feed. Custom-domain Dzen RSS still returns a November snapshot; its refresh remains unverified.
