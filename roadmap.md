@@ -1,3 +1,7 @@
+# Dzen cover crop repair, 23 December
+- [x] Confirm all six 22 December and six 23 December articles are already published; keep their text and identities unchanged.
+- [x] Frame future covers and repair all eighteen published series covers without regenerating photography; twelve cover tests pass, all eighteen live PNGs are 1600×900 and inspected as wide cards, and the real Deva page passes browser checks. Generator deployed; refresh of copies already imported by Dzen remains external.
+
 # New article introduction, 9 December
 - [x] Move the service section and closing prose to the introduction for newly generated articles in both publication paths; preserve published articles and RSS-only footer. Nine renderer/policy tests and 30 plan/editorial tests pass; browser fixtures verify new/legacy order, links and mobile layout. Generator deployed; first real publication with this format is not yet verified.
 

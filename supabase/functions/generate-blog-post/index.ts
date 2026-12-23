@@ -3,6 +3,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { KINDS, lessons, skyBrief, validateArticle, horoscopeArticle, dateLabel, type Kind } from "./editorial.ts";
 import { coverPrompt } from "./cover-policy.mjs";
 import { generateKieCover, ProviderError } from "./cover-provider.mjs";
+import { frameCover } from "./cover-layout-render.ts";
 import { pascalCase } from "./component-name.mjs";
 import { withServiceIntroduction } from "./service-introduction.mjs";
 import { PLAN, PLAN_CTA, EPHEMERIS, rangeEvents, dueItem, validatePlanArticle, dailyTargetOk, slotAt, plainText, charLimit, charMin, type PlanItem } from "./plan.ts";
@@ -120,7 +121,7 @@ function buildDzenDescription(a: GeneratedArticle): string {
 async function generateCoverImage(title: string, kind: Kind, targetDate?: string, coverText?: string): Promise<string> {
   // Returns base64 PNG (no data: prefix)
   const prompt = coverPrompt(title, kind, targetDate, coverText);
-  return generateKieCover(prompt, KIE_AI_API_KEY);
+  return frameCover(await generateKieCover(prompt, KIE_AI_API_KEY));
 }
 
 function ruDate(d = new Date()): string {
@@ -686,6 +687,27 @@ Deno.serve(async (req) => {
   const authorized=check(await supabase.rpc("authorize_blog_scheduler",{p_secret:secret}));
   if(!authorized)return respond({error:"Unauthorized scheduler"},401);
   let body:any;try{body=await req.json();}catch{return respond({error:"Invalid JSON"},400);}
+  // Authenticated, bounded repair of published series covers; never changes prose or publication identity.
+  if(body.reframe_covers !== undefined){
+   if(!Array.isArray(body.reframe_covers)||body.reframe_covers.length!==1||body.reframe_covers.some((id:unknown)=>typeof id!=='string'||!/^p(?:17[1-9]|18[0-9]|19[0-4])$/.test(id)))return respond({error:'Invalid series cover IDs'},400);
+   const repaired:string[]=[];
+   for(const id of [...new Set<string>(body.reframe_covers)]){
+    const p=PLAN.find(p=>p.id===id);
+    const row=check(await supabase.from('blog_plan_items').select('status,payload').eq('id',id).single());
+    if(!p||row.status!=='success'||!row.payload?.coverB64)return respond({error:'Series article is not published',id},409);
+    // The delivered image is authoritative after publication. Keep the saved original
+    // payload intact, and avoid re-rendering an already repaired storage object.
+    const saved=check(await supabase.storage.from('blog-covers').download(`${p.slug}.png`));
+    const original=new Uint8Array(await saved.arrayBuffer());
+    let binary='';
+    for(let offset=0;offset<original.length;offset+=8192)binary+=String.fromCharCode(...original.subarray(offset,offset+8192));
+    const coverB64=await frameCover(btoa(binary));
+    const bytes=Uint8Array.from(atob(coverB64),c=>c.charCodeAt(0));
+    check(await supabase.storage.from('blog-covers').upload(`${p.slug}.png`,bytes,{contentType:'image/png',upsert:true}));
+    repaired.push(id);
+   }
+   return respond({ok:true,repaired});
+  }
   if(body.kind!==undefined && !KINDS.includes(body.kind))return respond({error:"Invalid kind"},400);
   for(const [k,v] of [["LOVABLE_API_KEY",LOVABLE_API_KEY],["GITHUB_TOKEN",GITHUB_TOKEN],["GITHUB_REPO",GITHUB_REPO]])if(!v)throw new Error(`Missing env var: ${k}`);
   if(body.plan)return await runPlan(supabase,check,respond,body.publish_next===true);
