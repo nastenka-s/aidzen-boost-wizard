@@ -340,6 +340,7 @@ import GoroskopKozerog2027 from "./pages/blog-auto/GoroskopKozerog2027";
 import GoroskopKozerogYanvar2027 from "./pages/blog-auto/GoroskopKozerogYanvar2027";
 import GoroskopVodoley2027 from "./pages/blog-auto/GoroskopVodoley2027";
 import GoroskopVodoleyYanvar2027 from "./pages/blog-auto/GoroskopVodoleyYanvar2027";
+import GoroskopRyby2027 from "./pages/blog-auto/GoroskopRyby2027";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -365,6 +366,7 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/goroskop-ryby-2027" element={<GoroskopRyby2027 />} />
           <Route path="/goroskop-vodoley-yanvar-2027" element={<GoroskopVodoleyYanvar2027 />} />
           <Route path="/goroskop-vodoley-2027" element={<GoroskopVodoley2027 />} />
           <Route path="/goroskop-kozerog-yanvar-2027" element={<GoroskopKozerogYanvar2027 />} />
