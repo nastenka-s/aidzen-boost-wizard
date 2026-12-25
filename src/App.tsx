@@ -342,6 +342,9 @@ import GoroskopVodoley2027 from "./pages/blog-auto/GoroskopVodoley2027";
 import GoroskopVodoleyYanvar2027 from "./pages/blog-auto/GoroskopVodoleyYanvar2027";
 import GoroskopRyby2027 from "./pages/blog-auto/GoroskopRyby2027";
 import GoroskopRybyYanvar2027 from "./pages/blog-auto/GoroskopRybyYanvar2027";
+import OnSnovaNapisalKakTy from "./pages/blog-auto/OnSnovaNapisalKakTy";
+import S1YanvaryaNachnuNovuyuZhizn from "./pages/blog-auto/S1YanvaryaNachnuNovuyuZhizn";
+import VsemPomogliIOstalisBezSil from "./pages/blog-auto/VsemPomogliIOstalisBezSil";
 // __AUTOGEN_IMPORTS__ (do not remove — used by generate-blog-post edge function)
 import CookieConsent from "./components/CookieConsent";
 import LiveArticle from "./pages/LiveArticle";
@@ -367,6 +370,9 @@ const App = () => (
           <Route path="/goroskop-na-nedelyu-9-15-noyabrya-2026" element={<GoroskopNaNedelyu9Noyabrya2026 />} />
           <Route path="/goroskop-na-noyabr-2026" element={<GoroskopNaNoyabr2026 />} />
           {/* __AUTOGEN_ROUTES__ (do not remove — used by generate-blog-post edge function) */}
+          <Route path="/on-snova-napisal-kak-ty" element={<OnSnovaNapisalKakTy />} />
+          <Route path="/s-1-yanvarya-nachnu-novuyu-zhizn" element={<S1YanvaryaNachnuNovuyuZhizn />} />
+          <Route path="/vsem-pomogli-i-ostalis-bez-sil" element={<VsemPomogliIOstalisBezSil />} />
           <Route path="/goroskop-ryby-yanvar-2027" element={<GoroskopRybyYanvar2027 />} />
           <Route path="/goroskop-ryby-2027" element={<GoroskopRyby2027 />} />
           <Route path="/goroskop-vodoley-yanvar-2027" element={<GoroskopVodoleyYanvar2027 />} />

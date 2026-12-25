@@ -1,3 +1,8 @@
+# Three approved Dzen articles, 25 December
+- [x] Publish the three approved texts unchanged in Lovable Cloud with unique wide covers.
+- [x] Verify all three static pages and blog cards in desktop/mobile browsers, unchanged full prose, CTA links, complete live RSS and all three 1600×900 cover endpoints; 21 cover/name/prerender/feed tests pass and build OK. Website publication requested.
+- [ ] Confirm www.aidzen.ru serves the new pages and the three items in its Dzen RSS after deployment; Dzen import is external.
+
 # Dzen cover crop repair, 23 December
 - [x] Confirm all six 22 December and six 23 December articles are already published; keep their text and identities unchanged.
 - [x] Frame future covers and repair all eighteen published series covers without regenerating photography; twelve cover tests pass, all eighteen live PNGs are 1600×900 and inspected as wide cards, and the real Deva page passes browser checks. Generator deployed; refresh of copies already imported by Dzen remains external.
